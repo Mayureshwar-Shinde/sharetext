@@ -1,0 +1,44 @@
+@if(showAlertMsg) {
+  <div class="container mt-4">
+    <div
+      role="alert"
+      class="alert mt-2 d-flex justify-content-between align-items-center"
+      [class.show]="showAlertMsg"
+      [class.hide]="!showAlertMsg"
+      [ngClass]="{
+        'alert-success': alertType === 'success',
+        'alert-danger': alertType === 'failure'
+      }">
+      <span>{{ alertMessage }}</span>
+      <button type="button" class="btn-close" aria-label="Close" (click)="showAlertMsg = false"></button>
+    </div>
+  </div>
+}
+
+<div class="container mt-4 mb-5">
+  <h1>Share Text</h1><hr>
+  
+  <div class="row">
+    <div class="col">
+      <input type="text" class="m-2" placeholder="code"
+          #codeInput
+          [disabled]="disableCode"
+          [(ngModel)]="codeField"
+          (keyup.enter)="goToHash()"
+          (ngModelChange)="handleCodeChange()" >
+      @if(showGo){ <button class="m-2" [disabled]="disableGo" (click)="goToHash()">Go</button> }
+      @if(showCopyText) { <button class="m-2" (click)="copyTextToClipboard()">Copy Text</button> }
+      @if(showCopyUrl) { <button class="m-2" (click)="copyUrlToClipboard()">Copy URL</button> }
+    </div>
+    <div class="col">
+      @if(showShare) { <button class="m-2" [disabled]="disableShare" (click)="shareText()">Share</button> }
+      <button class="m-2" [disabled]="disableReset" (click)="reset()">Reset</button>
+    </div>
+  </div>
+  <textarea class="m-2 textarea"
+      [disabled]="disableText"
+      [(ngModel)]="textField"
+      (ngModelChange)="handleTextChange()" >
+  </textarea>
+</div>
+<br><br><br><br>
