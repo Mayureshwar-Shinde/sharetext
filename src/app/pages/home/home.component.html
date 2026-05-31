@@ -35,10 +35,14 @@
       <button class="m-2" [disabled]="disableReset" (click)="reset()">Reset</button>
     </div>
   </div>
-  <textarea class="m-2 textarea"
-      [disabled]="disableText"
-      [(ngModel)]="textField"
-      (ngModelChange)="handleTextChange()" >
-  </textarea>
+
+  <div class="mt-2 p-2">
+    <textarea class="textarea"
+        [disabled]="disableText"
+        [(ngModel)]="textField"
+        (ngModelChange)="handleTextChange()" >
+    </textarea>
+  </div>
 </div>
+
 <br><br><br><br>
